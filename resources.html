@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linguae | ALE - Resources</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --ivory:#FAF9F6;
+      --obsidian:#0E0E0E;
+      --stone:#C9C9C9;
+      --gold:#C89D56;
+    }
+
+    body{
+      margin:0;
+      font-family:'Inter', sans-serif;
+      background:var(--ivory);
+      color:var(--obsidian);
+    }
+
+    /* NAVIGATION BAR */
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px 40px;
+      background:white;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      box-shadow:0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .logo-title{
+      font-family:'Playfair Display', serif;
+      font-size:24px;
+      font-weight:600;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:25px;
+      list-style:none;
+      margin:0;
+      padding:0;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      color:var(--obsidian);
+      font-weight:500;
+    }
+
+    .nav-links a:hover{
+      color:var(--gold);
+      transition:0.3s;
+    }
+
+    /* Mobile hamburger */
+    .hamburger{
+      display:none;
+      font-size:26px;
+      cursor:pointer;
+    }
+
+    @media(max-width:768px){
+      .nav-links{
+        display:none;
+        flex-direction:column;
+        gap:15px;
+        position:absolute;
+        top:70px;
+        right:40px;
+        background:white;
+        padding:20px;
+        border-radius:10px;
+        box-shadow:0 4px 10px rgba(0,0,0,0.1);
+      }
+
+      .nav-links.active{
+        display:flex;
+      }
+
+      .hamburger{
+        display:block;
+      }
+    }
+
+    /* HEADER & RESOURCE CARDS */
+    header{
+      padding:60px 40px 40px;
+      max-width:1100px;
+      margin:auto;
+      text-align:center;
+    }
+
+    h1{
+      font-family:'Playfair Display', serif;
+      font-size:42px;
+      margin-bottom:20px;
+    }
+
+    .gold{
+      color:var(--gold);
+    }
+
+    .resource-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+      gap:20px;
+      max-width:1000px;
+      margin:auto;
+      padding:40px 20px;
+    }
+
+    .card{
+      background:white;
+      padding:20px;
+      border-radius:12px;
+      border:1px solid rgba(0,0,0,0.05);
+      text-align:center;
+      transition:transform 0.2s;
+    }
+
+    .card:hover{
+      transform:translateY(-6px);
+    }
+
+    .card img{
+      max-width:80px;
+      margin-bottom:15px;
+    }
+
+    .card h3{
+      margin:10px 0 5px;
+      font-size:18px;
+      font-weight:600;
+    }
+
+    .card p{
+      font-size:14px;
+      opacity:0.7;
+      margin:0;
+    }
+
+    /* NEW LINK BOX */
+    .learning-styles-link{
+      text-align:center;
+      margin:40px 0;
+    }
+
+    .learning-styles-link a{
+      display:inline-block;
+      background:var(--gold);
+      color:white;
+      text-decoration:none;
+      padding:12px 25px;
+      border-radius:25px;
+      font-weight:600;
+      transition:background 0.3s;
+    }
+
+    .learning-styles-link a:hover{
+      background:#b5833c;
+    }
+
+    footer{
+      margin-top:80px;
+      padding:40px;
+      border-top:1px solid rgba(0,0,0,0.1);
+      text-align:center;
+      font-size:14px;
+      color:rgba(0,0,0,0.6);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- FULL NAVIGATION BAR -->
+  <nav>
+    <div class="logo-title">
+      LINGUAE <span style="font-family:Inter, sans-serif; font-size:14px; opacity:0.7;">ALE</span>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="resources.html">Resources</a></li>
+      <li><a href="lessons.html">Lessons</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="culture.html">Culture</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <div class="hamburger">&#9776;</div>
+  </nav>
+
+  <header>
+    <h1>Recommended Language Learning Platforms</h1>
+    <p style="max-width:600px; margin:auto; opacity:0.75;">Explore the best websites and apps to practice and improve your language skills. We’ve curated a list of trusted resources for students.</p>
+  </header>
+
+  <!-- NEW LEARNING STYLES LINK -->
+  <div class="learning-styles-link">
+    <a href="learning-styles.html">Not sure which resources suit you best? Learn about learning styles</a>
+  </div>
+
+  <section class="resource-grid">
+    <div class="card">
+      <a href="https://www.duolingo.com/" target="_blank"><img src="Images/duolingo.png" alt="Duolingo logo"></a>
+      <h3>Duolingo</h3>
+      <p>Fun, gamified lessons for multiple languages. Great for daily practice.</p>
+    </div>
+    <div class="card">
+      <a href="https://www.rosettastone.com/" target="_blank"><img src="Images/rosettastone.jpeg" alt="Rosetta Stone Logo"></a>
+      <h3>Rosetta Stone</h3>
+      <p>Immersive learning with native pronunciation and guided exercises.</p>
+    </div>
+    <div class="card">
+      <a href="https://www.babbel.com/" target="_blank"><img src="Images/babbel.jpeg" alt="Babbel Logo"></a>
+      <h3>Babbel</h3>
+      <p>Structured lessons with real-life dialogues and grammar focus.</p>
+    </div>
+    <div class="card">
+      <a href="https://www.memrise.com/" target="_blank"><img src="Images/memrise.png" alt="Memrise Logo"></a>
+      <h3>Memrise</h3>
+      <p>Memorization-based lessons with native speaker videos and quizzes.</p>
+    </div>
+    <div class="card">
+      <a href="https://www.busuu.com/" target="_blank"><img src="Images/busuu.png" alt="Busuu Logo"></a>
+      <h3>Busuu</h3>
+      <p>Learn languages with structured courses and social feedback from native speakers.</p>
+    </div>
+    <div class="card">
+      <a href="https://www.clozemaster.com/" target="_blank"><img src="Images/clozemaster.png" alt="Clozemaster Logo"></a>
+      <h3>Clozemaster</h3>
+      <p>Sentence-based practice for building vocabulary in context.</p>
+    </div>
+    <div class="card">
+      <a href="https://www.airlearn.com/" target="_blank"><img src="Images/airlearn.jpeg" alt="Airlearn Logo"></a>
+      <h3>Airlearn</h3>
+      <p>Interactive study sessions designed to boost language retention.</p>
+    </div>
+    <div class="card">
+      <a href="https://preply.com/" target="_blank"><img src="Images/preply.png" alt="Preply Logo"></a>
+      <h3>Preply</h3>
+      <p>Find tutors for live online lessons in multiple languages.</p>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Linguae | ALE — All rights reserved.
+  </footer>
+
+  <!-- MOBILE MENU SCRIPT -->
+  <script>
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('active'));
+  </script>
+
+</body>
+</html>

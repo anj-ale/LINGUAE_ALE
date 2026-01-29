@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linguae | ALE - Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ivory:#FAF9F6;
+      --obsidian:#0E0E0E;
+      --stone:#C9C9C9;
+      --gold:#C89D56;
+    }
+
+    body{
+      margin:0;
+      font-family:'Inter', sans-serif;
+      background:var(--ivory);
+      color:var(--obsidian);
+    }
+
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px 40px;
+      background:white;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      box-shadow:0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .logo-title{
+      font-family:'Playfair Display', serif;
+      font-size:24px;
+      font-weight:600;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:25px;
+      list-style:none;
+      margin:0;
+      padding:0;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      color:var(--obsidian);
+      font-weight:500;
+    }
+
+    .nav-links a:hover{
+      color:var(--gold);
+      transition:0.3s;
+    }
+
+    .hamburger{
+      display:none;
+      font-size:26px;
+      cursor:pointer;
+    }
+
+    @media(max-width:768px){
+      .nav-links{
+        display:none;
+        flex-direction:column;
+        gap:15px;
+        position:absolute;
+        top:70px;
+        right:40px;
+        background:white;
+        padding:20px;
+        border-radius:10px;
+        box-shadow:0 4px 10px rgba(0,0,0,0.1);
+      }
+
+      .nav-links.active{
+        display:flex;
+      }
+
+      .hamburger{
+        display:block;
+      }
+    }
+
+    header{
+      padding:60px 40px 40px;
+      max-width:1100px;
+      margin:auto;
+    }
+
+    h1{
+      font-family:'Playfair Display', serif;
+      font-size:42px;
+      margin-bottom:20px;
+    }
+
+    .gold{
+      color:var(--gold);
+    }
+
+    .dashboard-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+      gap:20px;
+      max-width:1000px;
+      margin:auto;
+      padding:40px 20px;
+    }
+
+    .card{
+      background:white;
+      padding:20px;
+      border-radius:12px;
+      border:1px solid rgba(0,0,0,0.05);
+      text-align:center;
+      transition:transform 0.2s, box-shadow 0.2s;
+      cursor:pointer;
+    }
+
+    .card:hover{
+      transform:translateY(-6px);
+      box-shadow:0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .card h3{
+      margin:10px 0 5px;
+      font-size:18px;
+      font-weight:600;
+    }
+
+    .card p{
+      font-size:14px;
+      opacity:0.7;
+      margin:0;
+    }
+
+    footer{
+      margin-top:80px;
+      padding:40px;
+      border-top:1px solid rgba(0,0,0,0.1);
+      text-align:center;
+      font-size:14px;
+      color:rgba(0,0,0,0.6);
+    }
+
+    .card a {
+      text-decoration:none;
+      color:inherit;
+      display:block;
+      height:100%;
+      width:100%;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo-title">
+      LINGUAE <span style="font-family:Inter, sans-serif; font-size:14px; opacity:0.7;">ALE</span>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="resources.html">Resources</a></li>
+      <li><a href="lessons.html">Lessons</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="culture.html">Culture</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <div class="hamburger">&#9776;</div>
+  </nav>
+
+  <header>
+    <h1>Dashboard</h1>
+    <p style="max-width:600px; margin:auto; opacity:0.75;">Quick access to your lessons, progress, resources, and culture insights. Manage your learning journey efficiently.</p>
+  </header>
+
+  <section class="dashboard-grid">
+    <div class="card">
+      <h3>My Lessons</h3>
+      <p>View and continue your language lessons.</p>
+    </div>
+    <div class="card">
+      <a href="https://www.canva.com/templates/EAGEKigUWiQ/" target="_blank">
+        <h3>Progress Tracker</h3>
+        <p>Monitor your daily, weekly, and monthly learning goals.</p>
+      </a>
+    </div>
+    <div class="card">
+      <h3>Resources</h3>
+      <p>Quick links to language apps and websites.</p>
+    </div>
+    <div class="card">
+      <a href="https://www.unesco.org/en/culture-education" target="_blank">
+        <h3>Culture Insights</h3>
+        <p>Explore global cultures to enhance your language learning experience.</p>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Linguae | ALE — All rights reserved.
+  </footer>
+
+  <script>
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>

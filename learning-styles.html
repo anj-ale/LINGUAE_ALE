@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linguae | ALE – Learning Styles</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --ivory:#FAF9F6;
+      --obsidian:#0E0E0E;
+      --stone:#C9C9C9;
+      --gold:#C89D56;
+    }
+
+    body{
+      margin:0;
+      font-family:'Inter', sans-serif;
+      background:var(--ivory);
+      color:var(--obsidian);
+    }
+
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px 40px;
+      background:white;
+      position:sticky;
+      top:0;
+      box-shadow:0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .logo-title{
+      font-family:'Playfair Display', serif;
+      font-size:24px;
+      font-weight:600;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:25px;
+      list-style:none;
+      margin:0;
+      padding:0;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      color:var(--obsidian);
+      font-weight:500;
+    }
+
+    .nav-links a:hover{
+      color:var(--gold);
+    }
+
+    header{
+      max-width:900px;
+      margin:60px auto 40px;
+      text-align:center;
+      padding:0 20px;
+    }
+
+    header h1{
+      font-family:'Playfair Display', serif;
+      font-size:42px;
+      margin-bottom:15px;
+    }
+
+    header p{
+      opacity:0.75;
+      max-width:650px;
+      margin:0 auto;
+    }
+
+    .styles-container{
+      max-width:900px;
+      margin:0 auto 80px;
+      padding:0 20px;
+    }
+
+    .style-box{
+      background:white;
+      border-radius:16px;
+      padding:30px;
+      margin-bottom:30px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.05);
+    }
+
+    .style-box h2{
+      font-size:26px;
+      margin-bottom:10px;
+    }
+
+    .style-box p{
+      opacity:0.75;
+      margin:0;
+    }
+
+    footer{
+      border-top:1px solid rgba(0,0,0,0.1);
+      padding:40px;
+      text-align:center;
+      font-size:14px;
+      opacity:0.6;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo-title">LINGUAE <span style="font-family:Inter, sans-serif; font-size:14px; opacity:0.7;">ALE</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="resources.html">Resources</a></li>
+      <li><a href="learning-styles.html">Learning Styles</a></li>
+      <li><a href="lessons.html">Lessons</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <h1>Understanding Learning Styles</h1>
+    <p>Everyone learns differently. Understanding your learning style can help you choose study methods and language resources that work best for you.</p>
+  </header>
+
+  <section class="styles-container">
+
+    <div class="style-box">
+      <h2>🎧 Auditory Learners</h2>
+      <p>Auditory learners understand information best through listening and speaking. They benefit from discussions, audio lessons, music, and pronunciation practice.</p>
+    </div>
+
+    <div class="style-box">
+      <h2>👁️ Visual Learners</h2>
+      <p>Visual learners prefer images, videos, diagrams, and written notes. They learn best when information is presented visually and clearly.</p>
+    </div>
+
+    <div class="style-box">
+      <h2>🧠 Kinesthetic Learners</h2>
+      <p>Kinesthetic learners learn by doing. They benefit from movement, hands-on activities, role-play, and interactive practice.</p>
+    </div>
+
+  </section>
+
+  <footer>
+    © 2025 Linguae | ALE — All rights reserved.
+  </footer>
+
+</body>
+</html>

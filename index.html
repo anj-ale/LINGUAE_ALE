@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linguae | ALE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --ivory:#FAF9F6;
+      --obsidian:#0E0E0E;
+      --stone:#C9C9C9;
+      --gold:#C89D56;
+    }
+
+    body{
+      margin:0;
+      font-family:'Inter', sans-serif;
+      background:var(--ivory);
+      color:var(--obsidian);
+    }
+
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px 40px;
+      background:white;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      box-shadow:0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .logo-title{
+      font-family:'Playfair Display', serif;
+      font-size:24px;
+      font-weight:600;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:25px;
+      list-style:none;
+      margin:0;
+      padding:0;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      color:var(--obsidian);
+      font-weight:500;
+    }
+
+    .nav-links a:hover{
+      color:var(--gold);
+      transition:0.3s;
+    }
+
+    .hamburger{
+      display:none;
+      font-size:26px;
+      cursor:pointer;
+    }
+
+    @media(max-width:768px){
+      .nav-links{
+        display:none;
+        flex-direction:column;
+        gap:15px;
+        position:absolute;
+        top:70px;
+        right:40px;
+        background:white;
+        padding:20px;
+        border-radius:10px;
+        box-shadow:0 4px 10px rgba(0,0,0,0.1);
+      }
+
+      .nav-links.active{
+        display:flex;
+      }
+
+      .hamburger{
+        display:block;
+      }
+    }
+
+    header{
+      padding:80px 40px;
+      max-width:1100px;
+      margin:auto;
+      display:flex;
+      flex-wrap:wrap;
+      gap:40px;
+      align-items:center;
+    }
+
+    .hero-text h1{
+      font-family:'Playfair Display', serif;
+      font-size:48px;
+      margin:0 0 20px;
+      line-height:1.2;
+    }
+
+    .gold{
+      color:var(--gold);
+    }
+
+    .button{
+      background:var(--obsidian);
+      color:var(--ivory);
+      padding:12px 24px;
+      display:inline-block;
+      border-radius:6px;
+      text-decoration:none;
+      margin-right:12px;
+    }
+
+    .card{
+      background:white;
+      padding:20px;
+      border-radius:12px;
+      border:1px solid rgba(0,0,0,0.05);
+      max-width:350px;
+    }
+
+    footer{
+      margin-top:80px;
+      padding:40px;
+      border-top:1px solid rgba(0,0,0,0.1);
+      text-align:center;
+      font-size:14px;
+      color:rgba(0,0,0,0.6);
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo-title">
+      LINGUAE <span style="font-family:Inter, sans-serif; font-size:14px; opacity:0.7;">ALE</span>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="resources.html">Resources</a></li>
+      <li><a href="lessons.html">Lessons</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="culture.html">Culture</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <div class="hamburger">&#9776;</div>
+  </nav>
+
+  <header>
+    <div class="hero-text" style="flex:1; min-width:280px;">
+      <h1>
+        Language learning,<br>
+        <span class="gold">refined and effortless.</span>
+      </h1>
+      <p style="max-width:400px; opacity:0.75;">A clean, modern place for students to master new languages through quick lessons, smart tools, and global culture.</p>
+      <a href="resources.html" class="button">Start learning</a>
+      <a href="dashboard.html" class="button" style="background:var(--gold); color:white;">How it works →</a>
+    </div>
+
+    <div style="flex:1; min-width:280px; display:flex; justify-content:center;">
+      <div class="card">
+        <h3 style="margin:0 0 10px;">Daily Lesson</h3>
+        <p style="margin:0; opacity:0.7;">Spanish — Intermediate</p>
+        <div style="margin-top:20px; height:8px; background:#eee; border-radius:4px; overflow:hidden;">
+          <div style="height:100%; width:60%; background:var(--gold);"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <footer>
+    © 2025 Linguae | ALE — All rights reserved.
+  </footer>
+
+  <script>
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>

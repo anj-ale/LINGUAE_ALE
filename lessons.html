@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linguae | ALE - Lessons</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ivory:#FAF9F6;
+      --obsidian:#0E0E0E;
+      --stone:#C9C9C9;
+      --gold:#C89D56;
+      --green:#28a745;
+      --red:#dc3545;
+    }
+    body{margin:0;font-family:'Inter',sans-serif;background:var(--ivory);color:var(--obsidian);overflow-x:hidden;}
+    nav{display:flex;justify-content:space-between;align-items:center;padding:20px 40px;background:white;position:sticky;top:0;z-index:1000;box-shadow:0 2px 4px rgba(0,0,0,0.05);}
+    .logo-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:600;}
+    .nav-links{display:flex;gap:25px;list-style:none;margin:0;padding:0;}
+    .nav-links a{text-decoration:none;color:var(--obsidian);font-weight:500;}
+    .nav-links a:hover{color:var(--gold);transition:0.3s;}
+    .hamburger{display:none;font-size:26px;cursor:pointer;}
+    @media(max-width:768px){
+      .nav-links{display:none;flex-direction:column;gap:15px;position:absolute;top:70px;right:40px;background:white;padding:20px;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+      .nav-links.active{display:flex;}
+      .hamburger{display:block;}
+    }
+    header{padding:60px 40px 40px;max-width:1100px;margin:auto;text-align:center;}
+    h1{font-family:'Playfair Display',serif;font-size:42px;margin-bottom:20px;}
+    .gold{color:var(--gold);}
+    .lesson-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;max-width:1000px;margin:auto;padding:40px 20px;}
+    .card{background:white;padding:20px;border-radius:12px;border:1px solid rgba(0,0,0,0.05);text-align:center;transition:transform 0.2s;}
+    .card:hover{transform:translateY(-6px);}
+    .card h3{margin:10px 0 5px;font-size:18px;font-weight:600;}
+    .card p{font-size:14px;opacity:0.7;margin:0 0 10px;}
+    .button{background:var(--obsidian);color:var(--ivory);padding:10px 16px;border-radius:6px;border:none;cursor:pointer;font-weight:500;}
+    .button:hover{background:var(--gold);color:var(--ivory);transition:0.3s;}
+    .quiz-container{display:none;max-width:600px;margin:40px auto;background:white;padding:20px;border-radius:12px;border:1px solid rgba(0,0,0,0.05);text-align:center;position:relative;}
+    .quiz-question{font-size:18px;margin-bottom:15px;}
+    .quiz-option{display:block;background:var(--ivory);border:1px solid var(--stone);padding:10px 0;margin:8px 0;border-radius:6px;cursor:pointer;font-weight:500;transition:0.3s;}
+    .progress-bar{width:100%;height:10px;background:#eee;border-radius:5px;margin-bottom:15px;overflow:hidden;}
+    .progress{height:100%;width:0%;background:var(--gold);border-radius:5px;transition:width 0.3s;}
+    footer{margin-top:80px;padding:40px;border-top:1px solid rgba(0,0,0,0.1);text-align:center;font-size:14px;color:rgba(0,0,0,0.6);}
+    .confetti-piece{position:absolute;width:10px;height:10px;background:var(--gold);opacity:0;pointer-events:none;}
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo-title">LINGUAE <span style="font-family:Inter,sans-serif;font-size:14px;opacity:0.7;">ALE</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="resources.html">Resources</a></li>
+      <li><a href="lessons.html">Lessons</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="culture.html">Culture</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="hamburger">&#9776;</div>
+  </nav>
+
+  <header>
+    <h1>Language Lessons</h1>
+    <p style="max-width:600px;margin:auto;opacity:0.75;">Ready for language learning? Here are some mini-games to test your beginner knowledge in each language. Click a card to start a quiz!</p>
+  </header>
+
+  <section class="lesson-grid">
+    <div class="card"><h3>Spanish - Beginner</h3><p>Basics of Spanish grammar and vocabulary.</p><button class="button" onclick="startQuiz('spanish')">Start Quiz</button></div>
+    <div class="card"><h3>French - Beginner</h3><p>Learn basic French phrases, greetings, and numbers.</p><button class="button" onclick="startQuiz('french')">Start Quiz</button></div>
+    <div class="card"><h3>German - Beginner</h3><p>Learn greetings, numbers, and simple sentences.</p><button class="button" onclick="startQuiz('german')">Start Quiz</button></div>
+    <div class="card"><h3>Japanese - Beginner</h3><p>Learn Hiragana, Katakana, and basic phrases.</p><button class="button" onclick="startQuiz('japanese')">Start Quiz</button></div>
+    <div class="card"><h3>Arabic - Beginner</h3><p>Learn Arabic letters, greetings, and essential vocabulary.</p><button class="button" onclick="startQuiz('arabic')">Start Quiz</button></div>
+    <div class="card"><h3>Chinese - Beginner</h3><p>Learn Pinyin, basic greetings, and numbers.</p><button class="button" onclick="startQuiz('chinese')">Start Quiz</button></div>
+    <div class="card"><h3>Greek - Beginner</h3><p>Learn basic Greek phrases, alphabet, and vocabulary.</p><button class="button" onclick="startQuiz('greek')">Start Quiz</button></div>
+    <div class="card"><h3>Korean - Beginner</h3><p>Learn Hangul, basic phrases, and introductory grammar.</p><button class="button" onclick="startQuiz('korean')">Start Quiz</button></div>
+  </section>
+
+  <div class="quiz-container" id="quiz-container">
+    <div class="progress-bar"><div class="progress" id="progress"></div></div>
+    <div class="quiz-question" id="quiz-question"></div>
+    <div id="quiz-options"></div>
+    <button class="button" id="next-btn" style="margin-top:15px;display:none;">Next</button>
+  </div>
+
+  <footer>© 2025 Linguae | ALE — All rights reserved.</footer>
+
+  <script>
+    const hamburger=document.querySelector('.hamburger');
+    const navLinks=document.querySelector('.nav-links');
+    hamburger.addEventListener('click',()=>navLinks.classList.toggle('active'));
+
+    const quizzes={
+      spanish:[{q:"Hello?",a:["Hola","Bonjour","Ciao"],correct:0},{q:"Thank you?",a:["Gracias","Merci","Danke"],correct:0},{q:"Goodbye?",a:["Adiós","Au revoir","Tschüss"],correct:0}],
+      french:[{q:"Hello?",a:["Hola","Bonjour","Ciao"],correct:1},{q:"Thank you?",a:["Gracias","Merci","Danke"],correct:1},{q:"Goodbye?",a:["Adiós","Au revoir","Tschüss"],correct:1}],
+      german:[{q:"Hello?",a:["Hallo","Bonjour","Ciao"],correct:0},{q:"Thank you?",a:["Danke","Merci","Gracias"],correct:0},{q:"Goodbye?",a:["Tschüss","Adiós","Au revoir"],correct:0}],
+      japanese:[{q:"Hello?",a:["Konnichiwa","Ni hao","Annyeong"],correct:0},{q:"Thank you?",a:["Arigatou","Danke","Gracias"],correct:0},{q:"Goodbye?",a:["Sayonara","Adiós","Annyeong"],correct:0}],
+      arabic:[{q:"Hello?",a:["Marhaba","Hola","Bonjour"],correct:0},{q:"Thank you?",a:["Shukran","Merci","Danke"],correct:0},{q:"Goodbye?",a:["Ma'a as-salama","Adiós","Au revoir"],correct:0}],
+      chinese:[{q:"Hello?",a:["Nǐ hǎo","Konnichiwa","Annyeong"],correct:0},{q:"Thank you?",a:["Xièxiè","Danke","Merci"],correct:0},{q:"Goodbye?",a:["Zàijiàn","Sayonara","Adiós"],correct:0}],
+      greek:[{q:"Hello?",a:["Γειά σου (Yia sou)","Hola","Bonjour"],correct:0},{q:"Thank you?",a:["Ευχαριστώ (Efharisto)","Merci","Danke"],correct:0},{q:"Goodbye?",a:["Αντίο (Adio)","Adiós","Au revoir"],correct:0}],
+      korean:[{q:"Hello?",a:["안녕하세요 (Annyeonghaseyo)","Hola","Bonjour"],correct:0},{q:"Thank you?",a:["감사합니다 (Gamsahamnida)","Merci","Danke"],correct:0},{q:"Goodbye?",a:["안녕 (Annyeong)","Adiós","Au revoir"],correct:0}]
+    };
+
+    let currentQuiz=[],currentIndex=0,score=0,confettiInterval;
+
+    function startQuiz(lang){
+      currentQuiz=quizzes[lang];currentIndex=0;score=0;
+      document.getElementById("quiz-container").style.display="block";
+      document.getElementById("progress").style.width="0%";
+      showQuestion();
+      window.scrollTo({top:document.getElementById("quiz-container").offsetTop,behavior:"smooth"});
+    }
+
+    function showQuestion(){
+      const q=currentQuiz[currentIndex];
+      document.getElementById("quiz-question").innerText=q.q;
+      const optsDiv=document.getElementById("quiz-options");optsDiv.innerHTML="";
+      q.a.forEach((option,i)=>{
+        const btn=document.createElement("button");
+        btn.className="quiz-option";btn.innerText=option;
+        btn.onclick=()=>selectAnswer(btn,i);
+        optsDiv.appendChild(btn);
+      });
+      const progressPercent=(currentIndex/currentQuiz.length)*100;
+      document.getElementById("progress").style.width=progressPercent+"%";
+    }
+
+    function selectAnswer(btn,index){
+      const correct=currentQuiz[currentIndex].correct;
+      if(index===correct){score++;btn.style.background='var(--green)';btn.style.color='white';}
+      else{btn.style.background='var(--red)';btn.style.color='white';}
+      Array.from(document.getElementById("quiz-options").children).forEach(b=>b.disabled=true);
+      setTimeout(()=>{
+        currentIndex++;
+        if(currentIndex<currentQuiz.length) showQuestion();
+        else showFinalScore();
+      },500);
+    }
+
+    function showFinalScore(){
+      document.getElementById("progress").style.width="100%";
+      document.getElementById("quiz-container").innerHTML=`
+        <h2>Quiz Complete!</h2>
+        <p>Your score: ${score} / ${currentQuiz.length}</p>
+        <button class="button" onclick="stopConfetti();document.getElementById('quiz-container').style.display='none';location.reload();">Close Quiz</button>
+      `;
+      launchConfettiLoop();
+    }
+
+    function launchConfettiLoop(){
+      let duration=3000; // 3 seconds of confetti
+      let end=Date.now()+duration;
+      confettiInterval=setInterval(()=>{
+        if(Date.now()>end){clearInterval(confettiInterval);return;}
+        for(let i=0;i<5;i++){
+          const conf=document.createElement('div');
+          conf.className='confetti-piece';
+          conf.style.left=Math.random()*window.innerWidth+'px';
+          conf.style.background=`hsl(${Math.random()*360}, 100%, 50%)`;
+          conf.style.top='-10px';
+          conf.style.opacity='1';
+          document.body.appendChild(conf);
+          const fallSpeed=2000+Math.random()*1000;
+          const fall=conf.animate([{transform:`translateY(0px) rotate(0deg)`},{transform:`translateY(${window.innerHeight+50}px) rotate(${360+Math.random()*360}deg)`}],{duration:fallSpeed,iterations:1,easing:'linear'});
+          fall.onfinish=()=>conf.remove();
+        }
+      },100);
+    }
+
+    function stopConfetti(){clearInterval(confettiInterval);}
+  </script>
+</body>
+</html>
+
